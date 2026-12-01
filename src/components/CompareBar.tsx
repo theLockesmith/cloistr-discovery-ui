@@ -22,7 +22,10 @@ export function CompareBar({ selectedRelays, onCompare, onClear, onRemove }: Pro
           <div className="compare-bar-relays">
             {selectedRelays.map((relay) => (
               <div key={relay.url} className="compare-bar-relay">
-                <span className="compare-bar-relay-name">
+                <span
+                  className="compare-bar-relay-name"
+                  title={relay.name || relay.url}
+                >
                   {relay.name || relay.url.replace('wss://', '')}
                 </span>
                 <button

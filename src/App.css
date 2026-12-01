@@ -1382,11 +1382,13 @@ a:hover {
   font-size: 0.875rem;
 }
 
+/* Long names wrap (breaking inside long hostnames if they must) rather than
+   being cut off; the full name is also on the element's title for hover. */
 .compare-bar-relay-name {
-  max-width: 150px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  max-width: 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
 .compare-bar-relay-remove {
