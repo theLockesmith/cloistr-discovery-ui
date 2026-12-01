@@ -104,4 +104,21 @@ describe('CompareBar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Compare' }));
     expect(onCompare).toHaveBeenCalled();
   });
+
+  it('exposes the full name of a long relay on hover', () => {
+    const long = 'A Very Long Relay Name That Will Not Fit In The Compare Bar Slot';
+    const relays = [makeRelay('wss://long.example', long)];
+    render(
+      <CompareBar selectedRelays={relays} onCompare={vi.fn()} onClear={vi.fn()} onRemove={vi.fn()} />
+    );
+    expect(screen.getByText(long)).toHaveAttribute('title', long);
+  });
+
+  it('falls back to the URL as the hover title when the relay has no name', () => {
+    const relays = [{ ...makeRelay('wss://nameless.example'), name: '' }];
+    render(
+      <CompareBar selectedRelays={relays} onCompare={vi.fn()} onClear={vi.fn()} onRemove={vi.fn()} />
+    );
+    expect(screen.getByText('nameless.example')).toHaveAttribute('title', 'wss://nameless.example');
+  });
 });
