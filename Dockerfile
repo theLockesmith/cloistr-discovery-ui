@@ -28,16 +28,18 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # start (filter keeps nginx's own $uri etc. untouched) and writes /config.js.
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 
-# Production defaults: an unconfigured container behaves exactly like production.
-# CLOISTR_PUBLIC_RELAYS=auto means: public relays in production, none elsewhere,
-# so a non-production deployment that forgets it never publishes to them.
-ENV CLOISTR_RELAY_URL=wss://relay.cloistr.xyz \
-    CLOISTR_SIGNER_URL=https://signer.cloistr.xyz \
-    CLOISTR_BLOSSOM_URL=https://files.cloistr.xyz \
-    CLOISTR_DISCOVERY_URL=https://discover.cloistr.xyz \
-    CLOISTR_APP_URL=https://discover.cloistr.xyz \
-    CLOISTR_ENVIRONMENT=production \
-    CLOISTR_PUBLIC_RELAYS=auto \
+# Fail-closed: no production values in the image. Every CLOISTR_* value comes
+# from the deployment (cloistr-config); one left unset is served as "". (Until
+# the fail-closed collab-common release, the bundle still has its own fallback
+# for an empty URL; that is the library's to remove.) They are declared empty
+# so nginx substitutes "" rather than leaving the literal ${...}.
+ENV CLOISTR_RELAY_URL= \
+    CLOISTR_SIGNER_URL= \
+    CLOISTR_BLOSSOM_URL= \
+    CLOISTR_DISCOVERY_URL= \
+    CLOISTR_APP_URL= \
+    CLOISTR_ENVIRONMENT= \
+    CLOISTR_PUBLIC_RELAYS= \
     NGINX_ENVSUBST_FILTER=^CLOISTR_
 
 EXPOSE 8080

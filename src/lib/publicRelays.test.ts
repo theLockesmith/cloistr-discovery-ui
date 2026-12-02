@@ -8,8 +8,20 @@ describe('getPublicRelays', () => {
     delete g.__CLOISTR_CONFIG__;
   });
 
-  it('uses production defaults when there is no runtime config', () => {
-    expect(getPublicRelays()).toEqual(DEFAULT_PUBLIC_RELAYS);
+  // Fail-closed: only a config that says production gets the public relays.
+  // A missing /config.js must not make a test deployment publish to them.
+  it('returns no relays when there is no runtime config', () => {
+    expect(getPublicRelays()).toEqual([]);
+  });
+
+  it('returns no relays for "auto" when the environment is not configured', () => {
+    g.__CLOISTR_CONFIG__ = { publicRelays: 'auto' };
+    expect(getPublicRelays()).toEqual([]);
+  });
+
+  it('returns no relays for "auto" when the environment is empty', () => {
+    g.__CLOISTR_CONFIG__ = { environment: '', publicRelays: 'auto' };
+    expect(getPublicRelays()).toEqual([]);
   });
 
   it('uses production defaults for "auto" in production', () => {
