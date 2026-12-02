@@ -12,8 +12,8 @@ importers:
         specifier: ^1.4.1
         version: 1.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       '@cloistr/collab-common':
-        specifier: ^0.8.0
-        version: 0.8.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
+        specifier: ^0.9.0
+        version: 0.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       '@cloistr/ui':
         specifier: ^0.50.10
         version: 0.50.10(@cloistr/auth@1.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -189,16 +189,11 @@ packages:
       react-dom:
         optional: true
 
-  '@cloistr/collab-common@0.8.0':
-    resolution: {integrity: sha1-asPV/IoPCHwfJFHa0QfoY8EHgMs=, tarball: https://git.aegis-hq.xyz/api/v4/projects/44/packages/npm/@cloistr/collab-common/-/@cloistr/collab-common-0.8.0.tgz}
+  '@cloistr/collab-common@0.9.0':
+    resolution: {integrity: sha1-M2ZBS6d1NAfdWswYnv4kRy+agwQ=, tarball: https://git.aegis-hq.xyz/api/v4/projects/44/packages/npm/@cloistr/collab-common/-/@cloistr/collab-common-0.9.0.tgz}
     peerDependencies:
       react: ^18.3.1
       react-dom: ^18.3.1
-    peerDependenciesMeta:
-      react:
-        optional: true
-      react-dom:
-        optional: true
 
   '@cloistr/ui@0.50.10':
     resolution: {integrity: sha1-S1iO/S90qS583+U7TM5ChkVNHbU=, tarball: https://git.aegis-hq.xyz/api/v4/projects/59/packages/npm/@cloistr/ui/-/@cloistr/ui-0.50.10.tgz}
@@ -1506,7 +1501,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@cloistr/collab-common@0.8.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)':
+  '@cloistr/collab-common@0.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)':
     dependencies:
       '@cloistr/auth': 1.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)
       '@noble/hashes': 2.4.0
@@ -1514,12 +1509,11 @@ snapshots:
       lib0: 0.2.119
       libsodium-wrappers: 0.8.4
       nostr-tools: 2.25.2(typescript@5.9.3)
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
       y-indexeddb: 9.0.12(yjs@13.6.33)
       y-protocols: 1.0.7(yjs@13.6.33)
       yjs: 13.6.33
-    optionalDependencies:
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
     transitivePeerDependencies:
       - typescript
 
