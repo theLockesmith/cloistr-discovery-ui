@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { clearTestRuntimeConfig } from '@cloistr/collab-common/testing';
 import { DEFAULT_PUBLIC_RELAYS, getPublicRelays } from './publicRelays';
 
 const g = globalThis as { __CLOISTR_CONFIG__?: Record<string, unknown> };
@@ -11,6 +12,8 @@ describe('getPublicRelays', () => {
   // Fail-closed: only a config that says production gets the public relays.
   // A missing /config.js must not make a test deployment publish to them.
   it('returns no relays when there is no runtime config', () => {
+    // The test setup installs a full config; this case is about having none.
+    clearTestRuntimeConfig();
     expect(getPublicRelays()).toEqual([]);
   });
 
