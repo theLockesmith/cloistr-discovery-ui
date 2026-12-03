@@ -15,6 +15,16 @@ RUN pnpm install --frozen-lockfile
 # Copy source
 COPY . .
 
+# Build identity for /version.json (@cloistr/vite-config buildVersionPlugin).
+# The kaniko template passes these as build-args. Declared after the install:
+# CI=true also changes how pnpm installs, and early use breaks the layer cache.
+# CI=true makes the build refuse to finish without a commit; a local build
+# without git info needs --build-arg CI=.
+ARG CI=true
+ARG CI_COMMIT_SHA
+ARG CI_COMMIT_REF_NAME
+ARG CI_PIPELINE_ID
+
 # Build
 RUN pnpm build
 

@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import { buildVersionPlugin } from '@cloistr/vite-config'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), buildVersionPlugin()],
   resolve: {
     dedupe: ['react', 'react-dom', '@cloistr/auth'],
   },
