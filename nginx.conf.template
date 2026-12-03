@@ -19,6 +19,13 @@ server {
         return 200 'window.__CLOISTR_CONFIG__={"relayUrl":"${CLOISTR_RELAY_URL}","blossomUrl":"${CLOISTR_BLOSSOM_URL}","discoveryUrl":"${CLOISTR_DISCOVERY_URL}","signerUrl":"${CLOISTR_SIGNER_URL}","appUrl":"${CLOISTR_APP_URL}","environment":"${CLOISTR_ENVIRONMENT}","publicRelays":"${CLOISTR_PUBLIC_RELAYS}"};';
     }
 
+    # Build identity (commit, ref, pipeline, builtAt). Uncached, or a rollout
+    # would keep reporting the previous build.
+    location = /version.json {
+        access_log off;
+        add_header Cache-Control "no-store" always;
+    }
+
     # Cache static assets
     location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
         expires 1y;
