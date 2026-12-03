@@ -17,7 +17,10 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./src/test-setup.ts'],
+    // collab-common's setup installs a complete runtime config (hosts under
+    // .invalid) before each test file and each test: the app fails closed
+    // without /config.js, and src/lib/nostr.ts reads it at import time.
+    setupFiles: ['@cloistr/collab-common/testing/setup', './src/test-setup.ts'],
     // Load @cloistr/ui through vite so a test's vi.mock('@cloistr/auth') also
     // reaches the hooks inside it (useWriteGate reads useNostrAuth).
     server: { deps: { inline: [/@cloistr\/ui/] } },
