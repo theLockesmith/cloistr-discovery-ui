@@ -43,7 +43,7 @@ COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 # the fail-closed collab-common release, the bundle still has its own fallback
 # for an empty URL; that is the library's to remove.) They are declared empty
 # so nginx substitutes "" rather than leaving the literal ${...}.
-ENV CLOISTR_RELAY_URL= \
+ENV CLOISTR_RELAY_URL=wss://relay.cloistr.xyz \
     CLOISTR_SIGNER_URL= \
     CLOISTR_BLOSSOM_URL= \
     CLOISTR_DISCOVERY_URL= \
