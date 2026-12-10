@@ -97,3 +97,18 @@ smoke-test:
   script:
     - node /tmp/smoke.js
     - node scripts/smoke-config-check.cjs
+
+# Fail-closed gate: the built image serves no production value when it is given
+# no CLOISTR_* env, and serves exactly what it is given. The job runs inside the
+# built image. Do not set CLOISTR_* variables here: they would replace the
+# image's own defaults, which are what this checks.
+config-fail-closed:
+  stage: smoke
+  needs: ["build"]
+  image:
+    name: "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    entrypoint: [""]
+  rules:
+    - !reference [build, rules]
+  script:
+    - sh scripts/test-config-fail-closed.sh --inside
